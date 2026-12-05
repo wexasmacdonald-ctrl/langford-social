@@ -11,8 +11,8 @@ const days = Object.fromEntries(['monday','tuesday','wednesday','thursday','frid
 const caption = new Function('DAY_NAMES_EN','DAY_NAMES_FR', `${code}\nreturn buildBilingualCaption;`)(days, days);
 for (const weekday_key of Object.keys(days)) {
   const text = caption({ weekday_key, is_daily_special: !['saturday','sunday'].includes(weekday_key), title_en:'Daily platter', title_fr:'Assiette du jour' });
-  assert.match(text, /9" Pepperoni Pizza only \+ 355ml drink - \$10\.44/);
-  assert.match(text, /Pizza pepperoni 9" seulement \+ breuvage 355ml - 10,44 \$/);
-  assert.doesNotMatch(text, /your choice|votre choix|extra topping|garniture suppl/i);
+  assert.match(text, /9" Pepperoni Pizza \+ 355ml drink - \$10\.44/);
+  assert.match(text, /Pizza pepperoni 9" \+ breuvage 355ml - 10,44 \$/);
+  assert.doesNotMatch(text, /your choice|votre choix|extra topping|garniture suppl|pizza only|9" seulement/i);
 }
 console.log('All seven weekday captions use pepperoni-only pizza with unchanged price/drink.');
